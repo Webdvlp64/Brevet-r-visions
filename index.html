@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Révisions Brevet Blanc</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f6fa;
+  color: #2c3e50;
+}
+.container { display: flex; height: 100vh; }
+.sidebar {
+  width: 250px;
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+}
+.sidebar h2 { text-align: center; }
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li { margin: 10px 0; }
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 10px;
+  border-radius: 5px;
+  transition: background 0.3s;
+}
+.sidebar a:hover { background: #34495e; }
+main { flex: 1; padding: 20px 40px; overflow-y: auto; }
+h1 { color: #2c3e50; }
+button {
+  background-color: #2980b9;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+button:hover { background-color: #3498db; }
+.answer {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin: 4px 0;
+  padding: 8px;
+  cursor: pointer;
+}
+.answer.correct { background: #2ecc71; color: white; }
+.answer.incorrect { background: #e74c3c; color: white; }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="sidebar">
+    <h2>Révisions</h2>
+    <ul>
+      <li><a href="#" onclick="loadSubject('accueil')">Accueil</a></li>
+      <li><a href="#" onclick="loadSubject('histoire')">Histoire-Géo</a></li>
+      <li><a href="#" onclick="loadSubject('maths')">Maths</a></li>
+      <li><a href="#" onclick="loadSubject('francais')">Français</a></li>
+      <li><a href="#" onclick="loadSubject('svt')">SVT</a></li>
+      <li><a href="#" onclick="loadSubject('techno')">Technologie</a></li>
+      <li><a href="#" onclick="loadSubject('physique')">Physique-Chimie</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+    <h1>Bienvenue 🎓</h1>
+    <p>Choisis une matière à gauche pour accéder à tes fiches, quiz et évaluations.</p>
+  </main>
+</div>
+
+<script>
+// ==================== DONNÉES ====================
+
+const data = {
+  accueil: {
+    title: "Bienvenue 🎓",
+    html: `<p>Ce site te permet de réviser toutes les matières du <b>Brevet blanc</b>.<br>
+    Clique dans le menu à gauche pour accéder aux chapitres, quiz et évaluations.</p>`
+  },
+
+  // ==================== HISTOIRE-GÉO ====================
+  histoire: {
+    title: "Histoire-Géographie",
+    chapters: [
+      {
+        titre: "Première Guerre mondiale (1914-1918)",
+        fiche: "https://www.kartable.fr/ressources/histoire/cours/la-premiere-guerre-mondiale-1914-1918/5401",
+        quiz: [
+          {q: "La Première Guerre mondiale débute en :", answers: ["1914", "1939", "1918"], correct: 0},
+          {q: "Elle s’achève en :", answers: ["1918", "1919", "1920"], correct: 0},
+          {q: "La bataille de Verdun a lieu en :", answers: ["1916", "1915", "1917"], correct: 0},
+          {q: "Le traité de Versailles est signé en :", answers: ["1919", "1918", "1920"], correct: 0},
+          {q: "Les soldats dans les tranchées étaient appelés :", answers: ["Poilus", "Tirailleurs", "Cuirassiers"], correct: 0}
+        ]
+      },
+      {
+        titre: "Aires urbaines",
+        fiche: "https://histoiregeolesto.weebly.com/uploads/8/7/4/9/87493018/3e_th1_g_ch1_le%C3%A7on_2024.pdf",
+        quiz: [
+          {q: "Une aire urbaine comprend :", answers: ["Ville-centre, banlieue, couronne périurbaine", "Ville-centre seule", "Banlieue seule"], correct: 0},
+          {q: "Le phénomène d’extension des villes s’appelle :", answers: ["Périurbanisation", "Ruralisation", "Concentration"], correct: 0},
+          {q: "La plus grande aire urbaine française est :", answers: ["Paris", "Lyon", "Marseille"], correct: 0},
+          {q: "La métropolisation signifie :", answers: ["Concentration des activités dans les grandes villes", "Étalement des campagnes"], correct: 0},
+          {q: "Conséquence négative de l’étalement urbain :", answers: ["Pollution et embouteillages", "Moins de logements", "Augmentation des forêts"], correct: 0}
+        ]
+      },
+      {
+        titre: "Révolution française et Empire",
+        fiche: "https://descartes.college.ac-normandie.fr/IMG/pdf/4e_-_fiche_1_-_cours_revolution_et_empire-2.pdf",
+        quiz: [
+          {q: "La Révolution française débute en :", answers: ["1789", "1799", "1815"], correct: 0},
+          {q: "La prise de la Bastille a eu lieu le :", answers: ["14 juillet 1789", "4 août 1789", "5 mai 1789"], correct: 0},
+          {q: "La Déclaration des droits de l’homme date du :", answers: ["26 août 1789", "14 juillet 1789", "22 septembre 1792"], correct: 0},
+          {q: "Napoléon devient empereur en :", answers: ["1804", "1799", "1815"], correct: 0},
+          {q: "Le code civil a été créé par :", answers: ["Napoléon", "Louis XVI", "Richelieu"], correct: 0}
+        ]
+      }
+    ],
+    evaluation: [
+      {q: "En quelle année débute la Première Guerre mondiale ?", corr: "1914"},
+      {q: "Quelle bataille symbolise la guerre de tranchées ?", corr: "Verdun (1916)"},
+      {q: "Quelle est la date du traité de Versailles ?", corr: "1919"},
+      {q: "Qu’est-ce qu’une aire urbaine ?", corr: "Ville-centre + banlieue + couronne périurbaine"},
+      {q: "Quelle est la principale aire urbaine française ?", corr: "Paris"},
+      {q: "Quand commence la Révolution française ?", corr: "1789"},
+      {q: "Quand la Bastille a-t-elle été prise ?", corr: "14 juillet 1789"},
+      {q: "Date de la Déclaration des Droits de l’Homme ?", corr: "26 août 1789"},
+      {q: "Napoléon devient empereur en ?", corr: "1804"},
+      {q: "Quel texte crée Napoléon ?", corr: "Le Code civil"}
+    ]
+  },
+
+  // ==================== MATHÉMATIQUES ====================
+  maths: {
+    title: "Mathématiques",
+    chapters: [
+      {
+        titre: "Théorème de Pythagore",
+        fiche: "https://www.educastream.com/fr/theoreme-pythagore-4eme",
+        quiz: [
+          {q: "Le théorème de Pythagore s’applique à :", answers: ["Un triangle rectangle", "Un triangle quelconque", "Un carré"], correct: 0},
+          {q: "Formule du théorème de Pythagore :", answers: ["AB² = AC² + BC²", "AB² = AC² - BC²", "AB = AC + BC"], correct: 0},
+          {q: "Si un triangle n’est pas rectangle, le théorème de Pythagore :", answers: ["Ne s’applique pas", "S’applique toujours", "Change de formule"], correct: 0},
+          {q: "Si AC=3, BC=4, l’hypoténuse vaut :", answers: ["5", "7", "6"], correct: 0},
+          {q: "Quel côté est l’hypoténuse ?", answers: ["Le côté opposé à l’angle droit", "Le plus petit côté", "Le côté adjacent"], correct: 0}
+        ]
+      },
+      {
+        titre: "Théorème de Thalès",
+        fiche: "https://www.planete-maths.fr/theoremethalescours.html",
+        quiz: [
+          {q: "Thalès s’applique quand :", answers: ["Les droites sont parallèles", "Les droites sont perpendiculaires", "Les droites sont sécantes"], correct: 0},
+          {q: "Formule du théorème de Thalès :", answers: ["AB/AD = AC/AE", "AB×AD = AC×AE", "AB+AD=AC+AE"], correct: 0},
+          {q: "Si AB/AD = AC/AE, alors :", answers: ["Les droites sont parallèles", "Les droites sont perpendiculaires", "Le triangle est rectangle"], correct: 0},
+          {q: "Thalès sert à :", answers: ["Calculer des longueurs", "Calculer des angles", "Calculer des aires"], correct: 0},
+          {q: "Condition nécessaire pour appliquer Thalès :", answers: ["Les droites doivent être parallèles", "Le triangle doit être rectangle", "Les côtés doivent être égaux"], correct: 0}
+        ]
+      },
+      {
+        titre: "Calcul littéral",
+        fiche: "https://zoneduca.com/calcul-litteral-4eme/",
+        quiz: [
+          {q: "Simplifie : 3x + 2x =", answers: ["5x", "6x", "x⁵"], correct: 0},
+          {q: "Développe : 2(x + 3) =", answers: ["2x + 6", "2x + 3", "x + 5"], correct: 0},
+          {q: "Réduis : 4a + 2b - a =", answers: ["3a + 2b", "6a", "2a + b"], correct: 0},
+          {q: "Développe : 5(x - 2) =", answers: ["5x - 10", "x - 10", "10x - 2"], correct: 0},
+          {q: "Factorise : 3x + 6 =", answers: ["3(x + 2)", "6(x + 1)", "3x(2)"], correct: 0}
+        ]
+      },
+      {
+        titre: "Racines carrées",
+        fiche: "https://www.planete-maths.fr/racinescarreescours.html",
+        quiz: [
+          {q: "√49 =", answers: ["7", "6", "8"], correct: 0},
+          {q: "√25 =", answers: ["5", "4", "6"], correct: 0},
+          {q: "√(9×16) =", answers: ["12", "24", "15"], correct: 0},
+          {q: "(√36)² =", answers: ["36", "6", "18"], correct: 0},
+          {q: "√(a²) =", answers: ["a", "a²", "√a"], correct: 0}
+        ]
+      }
+    ],
+    evaluation: [
+      {q: "1. Dans quel type de triangle applique-t-on Pythagore ?", corr: "Triangle rectangle"},
+      {q: "2. Si un triangle a des côtés de 3, 4 et 5, est-il rectangle ?", corr: "Oui (3²+4²=5²)"},
+      {q: "3. Quelle est la formule du théorème de Thalès ?", corr: "AB/AD = AC/AE"},
+      {q: "4. Condition pour Thalès ?", corr: "Droites parallèles"},
+      {q: "5. Développe : 3(x + 2)", corr: "3x + 6"},
+      {q: "6. Réduis : 5x + 2x", corr: "7x"},
+      {q: "7. √16 =", corr: "4"},
+      {q: "8. √(9×4) =", corr: "6"},
+      {q: "9. Quelle est l’hypoténuse ?", corr: "Le côté opposé à l’angle droit"},
+      {q: "10. Simplifie : 4a + 3a", corr: "7a"},
+      {q: "11. Développe : 2(x - 5)", corr: "2x - 10"},
+      {q: "12. √81 =", corr: "9"},
+      {q: "13. Formule de Pythagore ?", corr: "AB² = AC² + BC²"},
+      {q: "14. Thalès sert à quoi ?", corr: "Calculer des longueurs"},
+      {q: "15. √(a²) =", corr: "a"},
+      {q: "16. Factorise : 4x + 8", corr: "4(x + 2)"},
+      {q: "17. Si AB/AD = AC/AE, alors :", corr: "Les droites sont parallèles"},
+      {q: "18. √49 =", corr: "7"},
+      {q: "19. Réduis : 2x + 3x + 4 =", corr: "5x + 4"},
+      {q: "20. Développe : 5(x + 4)", corr: "5x + 20"}
+    ]
+  },
+
+  francais: { title: "Français", chapters: [], evaluation: [] },
+  svt: { title: "SVT", chapters: [], evaluation: [] },
+  techno: { title: "Technologie", chapters: [], evaluation: [] },
+  physique: { title: "Physique-Chimie", chapters: [], evaluation: [] }
+};
+
+// ==================== AFFICHAGE ====================
+
+function shuffle(array) {
+  return array.map(a => ({sort: Math.random(), value: a}))
+              .sort((a, b) => a.sort - b.sort)
+              .map(a => a.value);
+}
+
+function loadSubject(subject) {
+  const c = document.getElementById("content");
+  const mat = data[subject];
+  if (!mat) return;
+
+  let html = `<h1>${mat.title}</h1>`;
+  if (mat.html) html += mat.html;
+  if (mat.chapters?.length) {
+    html += `<h2>Chapitres</h2>`;
+    mat.chapters.forEach((ch, i) => {
+      html += `<div>
+        <h3>${ch.titre}</h3>
+        <button onclick="openFiche('${ch.fiche}')">Fiche de cours</button>
+        <button onclick="showQuiz('${subject}', ${i})">Quiz</button>
+      </div>`;
+    });
+  }
+  if (subject !== "accueil") html += `<button onclick="showEval('${subject}')">Évaluation finale</button>`;
+  html += `<div id="subject-content"></div>`;
+  c.innerHTML = html;
+}
+
+function openFiche(url) { window.open(url, '_blank'); }
+
+function showQuiz(subject, i) {
+  const ch = data[subject].chapters[i];
+  let html = `<h2>Quiz : ${ch.titre}</h2>`;
+  ch.quiz.forEach((q, n) => {
+    const shuffled = shuffle(q.answers.map((ans, idx) => ({ans, idx})));
+    html += `<p>${n + 1}. ${q.q}</p>`;
+    shuffled.forEach(item => {
+      html += `<div class="answer" onclick="checkAnswer(this, ${item.idx === q.correct})">${item.ans}</div>`;
+    });
+  });
+  document.getElementById("subject-content").innerHTML = html;
+}
+
+function checkAnswer(el, correct) {
+  if (el.classList.contains("correct") || el.classList.contains("incorrect")) return;
+  el.classList.add(correct ? "correct" : "incorrect");
+}
+
+function showEval(subject) {
+  const evals = data[subject].evaluation;
+  let html = `<h2>Évaluation finale</h2><form id="evalForm">`;
+  evals.forEach(e => {
+    html += `<p>${e.q}</p><input type="text" name="rep"><div class="corr" style="display:none;color:green">✅ ${e.corr}</div><hr>`;
+  });
+  html += `<button type="button" onclick="validerEval()">Valider</button></form>`;
+  document.getElementById("subject-content").innerHTML = html;
+}
+
+function validerEval() {
+  document.querySelectorAll(".corr").forEach(el => el.style.display = "block");
+  alert("Évaluation terminée ! Consulte les corrigés affichés.");
+}
+
+loadSubject("accueil");
+</script>
+</body>
+</html>
